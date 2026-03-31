@@ -1,0 +1,24 @@
+import { Pin } from "lucide-react";
+import ItemRow from "@/components/dashboard/ItemRow";
+import { ITEMS } from "@/lib/mock-data";
+
+export default function PinnedSection() {
+  const pinned = ITEMS.filter((item) => item.isPinned);
+
+  if (pinned.length === 0) return null;
+
+  return (
+    <section>
+      <div className="mb-4 flex items-center gap-2">
+        <Pin className="h-4 w-4 text-muted-foreground" />
+        <h2 className="text-xl font-semibold text-foreground">Pinned</h2>
+      </div>
+
+      <div className="flex flex-col gap-3">
+        {pinned.map((item) => (
+          <ItemRow key={item.id} item={item} />
+        ))}
+      </div>
+    </section>
+  );
+}
