@@ -1,20 +1,25 @@
-# Current Feature
-
-<!-- Feature Name -->
+# Current Feature: Dashboard Collections — Live Data
 
 ## Status
-
-<!-- Not Started|In Progress|Completed -->
 
 Not Started
 
 ## Goals
 
-<!-- Goals & requirements -->
+Replace dummy/mock collection data in the dashboard main area with real data from the Neon database via Prisma.
+
+- Create `src/lib/db/collections.ts` with data-fetching functions
+- Fetch collections directly in the server component (no mock data)
+- Collection card border color derived from the most-used content type in that collection
+- Show small icons of all types present in that collection
+- Keep existing design/layout intact
+- Update collection stats display with real counts
 
 ## Notes
 
-<!-- Any extra notes -->
+- Do **not** add items inside cards yet — that's a later feature
+- Reference: `context/screenshots/dashboard-ui-main.png` for layout
+- Current mock data lives in `src/lib/mock-data.ts`
 
 ## History
 
