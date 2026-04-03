@@ -7,6 +7,14 @@ const adapter = new PrismaPg({ connectionString: process.env.DATABASE_URL! });
 const prisma = new PrismaClient({ adapter });
 
 async function main() {
+  // ─── Clean up legacy placeholder user ────────────────────────────────────
+
+  const legacyUser = await prisma.user.findUnique({ where: { id: "user_1" } });
+  if (legacyUser) {
+    await prisma.user.delete({ where: { id: "user_1" } });
+    console.log("🧹 Removed legacy placeholder user (user_1)");
+  }
+
   // ─── User ─────────────────────────────────────────────────────────────────
 
   const passwordHash = await bcrypt.hash("12345678", 12);
@@ -78,7 +86,7 @@ async function main() {
   for (const def of collectionDefs) {
     await prisma.collection.upsert({
       where: { id: def.id },
-      update: { name: def.name, description: def.description },
+      update: { name: def.name, description: def.description, userId: user.id },
       create: { ...def, userId: user.id },
     });
   }
@@ -442,6 +450,17 @@ npx npm-check-updates -i`,
         },
       },
     });
+  }
+
+  // Ensure all ItemCollection join records exist (idempotent — handles re-seeding)
+  for (const { id: itemId, collectionIds } of itemDefs) {
+    for (const collectionId of collectionIds) {
+      await prisma.itemCollection.upsert({
+        where: { itemId_collectionId: { itemId, collectionId } },
+        update: {},
+        create: { itemId, collectionId },
+      });
+    }
   }
 
   console.log(`✓ Items: ${itemDefs.length} seeded`);
