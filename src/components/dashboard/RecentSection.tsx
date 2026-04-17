@@ -1,12 +1,8 @@
 import { Clock } from "lucide-react";
 import ItemRow from "@/components/dashboard/ItemRow";
-import { ITEMS } from "@/lib/mock-data";
+import type { DashboardItemSummary } from "@/lib/db/collections";
 
-export default function RecentSection() {
-  const recent = [...ITEMS]
-    .sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime())
-    .slice(0, 10);
-
+export default function RecentSection({ items }: { items: DashboardItemSummary[] }) {
   return (
     <section>
       <div className="mb-4 flex items-center gap-2">
@@ -15,7 +11,7 @@ export default function RecentSection() {
       </div>
 
       <div className="flex flex-col gap-3">
-        {recent.map((item) => (
+        {items.map((item) => (
           <ItemRow key={item.id} item={item} />
         ))}
       </div>

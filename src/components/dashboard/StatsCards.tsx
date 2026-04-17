@@ -1,22 +1,17 @@
 import { Package, Folders, Star, BookMarked } from "lucide-react";
-import { ITEM_TYPES, COLLECTIONS, ITEMS } from "@/lib/mock-data";
+import type { DashboardStats } from "@/lib/db/collections";
 
-const totalItems = ITEM_TYPES.reduce((sum, t) => sum + t.count, 0);
-const totalCollections = COLLECTIONS.length;
-const favoriteItems = ITEMS.filter((i) => i.isFavorite).length;
-const favoriteCollections = COLLECTIONS.filter((c) => c.isFavorite).length;
+export default function StatsCards({ stats }: { stats: DashboardStats }) {
+  const statItems = [
+    { label: "Total Items", value: stats.totalItems, icon: Package, color: "text-blue-400" },
+    { label: "Collections", value: stats.totalCollections, icon: Folders, color: "text-purple-400" },
+    { label: "Favorite Items", value: stats.favoriteItems, icon: Star, color: "text-yellow-400" },
+    { label: "Favorite Collections", value: stats.favoriteCollections, icon: BookMarked, color: "text-emerald-400" },
+  ];
 
-const stats = [
-  { label: "Total Items", value: totalItems, icon: Package, color: "text-blue-400" },
-  { label: "Collections", value: totalCollections, icon: Folders, color: "text-purple-400" },
-  { label: "Favorite Items", value: favoriteItems, icon: Star, color: "text-yellow-400" },
-  { label: "Favorite Collections", value: favoriteCollections, icon: BookMarked, color: "text-emerald-400" },
-];
-
-export default function StatsCards() {
   return (
     <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
-      {stats.map((stat) => {
+      {statItems.map((stat) => {
         const Icon = stat.icon;
         return (
           <div

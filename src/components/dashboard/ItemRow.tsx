@@ -1,5 +1,5 @@
 import { Pin, Star, Code, Sparkles, Terminal, StickyNote, File, Image, Link as LinkIcon, type LucideIcon } from "lucide-react";
-import { ITEM_TYPES } from "@/lib/mock-data";
+import type { DashboardItemSummary } from "@/lib/db/collections";
 
 const ICON_MAP: Record<string, LucideIcon> = {
   Code,
@@ -11,34 +11,22 @@ const ICON_MAP: Record<string, LucideIcon> = {
   Link: LinkIcon,
 };
 
-function formatDate(iso: string) {
-  return new Date(iso).toLocaleDateString("en-US", { month: "short", day: "numeric" });
+function formatDate(date: Date) {
+  return date.toLocaleDateString("en-US", { month: "short", day: "numeric" });
 }
 
-interface Item {
-  id: string;
-  title: string;
-  description: string;
-  typeId: string;
-  isFavorite: boolean;
-  isPinned: boolean;
-  tags: string[];
-  createdAt: string;
-}
-
-export default function ItemRow({ item }: { item: Item }) {
-  const type = ITEM_TYPES.find((t) => t.id === item.typeId);
-  const Icon = type ? ICON_MAP[type.icon] : null;
+export default function ItemRow({ item }: { item: DashboardItemSummary }) {
+  const Icon = ICON_MAP[item.type.icon];
 
   return (
     <div
       className="flex gap-4 rounded-lg border border-border bg-card p-4 transition-colors hover:bg-card/80"
-      style={{ borderLeftColor: type?.color ?? "#6b7280", borderLeftWidth: "3px" }}
+      style={{ borderLeftColor: item.type.color, borderLeftWidth: "3px" }}
     >
       {/* Type icon */}
       <div
         className="flex h-9 w-9 shrink-0 items-center justify-center rounded-md bg-muted"
-        style={{ color: type?.color }}
+        style={{ color: item.type.color }}
       >
         {Icon && <Icon className="h-4 w-4" />}
       </div>

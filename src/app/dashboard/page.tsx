@@ -2,8 +2,11 @@ import StatsCards from "@/components/dashboard/StatsCards";
 import CollectionsSection from "@/components/dashboard/CollectionsSection";
 import PinnedSection from "@/components/dashboard/PinnedSection";
 import RecentSection from "@/components/dashboard/RecentSection";
+import { getDashboardData } from "@/lib/db/collections";
 
-export default function DashboardPage() {
+export default async function DashboardPage() {
+  const { stats, collections, pinnedItems, recentItems } = await getDashboardData();
+
   return (
     <div className="flex flex-col gap-8 p-6">
       <div>
@@ -11,10 +14,10 @@ export default function DashboardPage() {
         <p className="mt-1 text-sm text-muted-foreground">Your developer knowledge hub</p>
       </div>
 
-      <StatsCards />
-      <CollectionsSection />
-      <PinnedSection />
-      <RecentSection />
+      <StatsCards stats={stats} />
+      <CollectionsSection collections={collections} />
+      <PinnedSection items={pinnedItems} />
+      <RecentSection items={recentItems} />
     </div>
   );
 }

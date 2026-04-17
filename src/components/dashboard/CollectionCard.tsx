@@ -1,5 +1,5 @@
 import { Star, MoreHorizontal, Code, Sparkles, Terminal, StickyNote, File, Image, Link as LinkIcon, type LucideIcon } from "lucide-react";
-import { ITEM_TYPES } from "@/lib/mock-data";
+import type { DashboardCollectionSummary } from "@/lib/db/collections";
 
 const ICON_MAP: Record<string, LucideIcon> = {
   Code,
@@ -11,17 +11,12 @@ const ICON_MAP: Record<string, LucideIcon> = {
   Link: LinkIcon,
 };
 
-interface Collection {
-  id: string;
-  name: string;
-  description: string;
-  isFavorite: boolean;
-  itemCount: number;
-  typeIds: string[];
-}
-
-export default function CollectionCard({ collection }: { collection: Collection }) {
-  const dominantType = ITEM_TYPES.find((t) => t.id === collection.typeIds[0]);
+export default function CollectionCard({
+  collection,
+}: {
+  collection: DashboardCollectionSummary;
+}) {
+  const dominantType = collection.dominantType;
 
   return (
     <div
@@ -45,12 +40,10 @@ export default function CollectionCard({ collection }: { collection: Collection 
       <p className="flex-1 text-sm text-muted-foreground">{collection.description}</p>
 
       <div className="flex items-center gap-2 pt-1">
-        {collection.typeIds.map((typeId) => {
-          const type = ITEM_TYPES.find((t) => t.id === typeId);
-          if (!type) return null;
+        {collection.types.map((type) => {
           const Icon = ICON_MAP[type.icon];
           return Icon ? (
-            <Icon key={typeId} className="h-4 w-4" style={{ color: type.color }} />
+            <Icon key={type.id} className="h-4 w-4" style={{ color: type.color }} />
           ) : null;
         })}
       </div>

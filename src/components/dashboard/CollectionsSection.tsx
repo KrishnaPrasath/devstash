@@ -1,8 +1,12 @@
 import Link from "next/link";
 import CollectionCard from "@/components/dashboard/CollectionCard";
-import { COLLECTIONS } from "@/lib/mock-data";
+import type { DashboardCollectionSummary } from "@/lib/db/collections";
 
-export default function CollectionsSection() {
+export default function CollectionsSection({
+  collections,
+}: {
+  collections: DashboardCollectionSummary[];
+}) {
   return (
     <section>
       <div className="mb-4 flex items-center justify-between">
@@ -16,7 +20,7 @@ export default function CollectionsSection() {
       </div>
 
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        {COLLECTIONS.map((collection) => (
+        {collections.map((collection) => (
           <CollectionCard key={collection.id} collection={collection} />
         ))}
       </div>

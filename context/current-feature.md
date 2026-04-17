@@ -2,7 +2,7 @@
 
 ## Status
 
-Not Started
+Completed
 
 ## Goals
 
@@ -32,3 +32,4 @@ Replace dummy/mock collection data in the dashboard main area with real data fro
 - Prisma 7 + Neon PostgreSQL setup: Installed Prisma 7 with PrismaPg driver adapter, created full schema (Auth.js v5 models + User/ItemType/Item/Collection/ItemCollection/Tag), prisma.config.ts for Prisma 7 config pattern, singleton prisma client in src/lib/prisma.ts. Node upgraded to v22.22.2. (Completed)
 - Database seeding + tooling: Created prisma/seed.ts (idempotent upserts for User, 7 system ItemTypes, 6 Collections, 19 Tags, 8 Items with relations), configured seed command in prisma.config.ts migrations.seed, added scripts/test-db.ts for DB verification, added db:studio/db:status/db:test npm scripts. Initial migration applied (20260401171648_init). (Completed)
 - Seed data per spec: Rewrote prisma/seed.ts — demo@devstash.io user (bcryptjs password hash, emailVerified), 7 system item types, 5 collections (React Patterns, AI Workflows, DevOps, Terminal Commands, Design Resources), 23 tags, 18 items across all types with real URLs and idempotent upserts. Installed bcryptjs. (Completed)
+- Dashboard collections live data: Replaced dashboard mock stats, collections, pinned items, and recent items with Prisma-backed server queries. Collection cards now derive border color from the most-used content type and render icons for every type present in each collection. (Completed)
